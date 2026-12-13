@@ -154,8 +154,8 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
 .vw{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:14px max(3vw,12px) 18px}
 .vt{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .vt span{color:var(--mute);font-size:14px}
-.vimg{display:grid;place-items:center;min-height:0;padding:12px 0}
-.vimg img{max-height:100%;max-width:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.vimg{position:relative;min-height:0}
+.vimg img{position:absolute;inset:12px 0;margin:auto;max-height:calc(100% - 24px);max-width:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .vb{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .vb p{font-size:16px;text-align:center}
 .ib{all:unset;cursor:pointer;width:46px;height:46px;display:grid;place-items:center;border:1px solid #3f3c36;border-radius:50%;flex:none}
@@ -185,7 +185,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
 <section class="hero">
  <div class="stage">
   <h1 class="big word fill">Marlon</h1>
-  <figure class="hp"><img src="photos/marlon.jpg" alt="Marlon taking a photo by the lake, in silhouette" width="1200" height="1800" fetchpriority="high"></figure>
+  <figure class="hp"><img src="marlon.jpg" alt="Marlon taking a photo by the lake, in silhouette" width="1200" height="1800" fetchpriority="high"></figure>
   <div class="big word stroke" aria-hidden="true">Marlon</div>
   <div class="note" aria-hidden="true">
    <svg class="clip" viewBox="0 0 34 26"><path d="M5 12h24v12H5z" fill="#1a1a1a"/><path d="M10 13V4a7 7 0 0 1 14 0v9" fill="none" stroke="#9a9a96" stroke-width="2.2"/></svg>
@@ -219,7 +219,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
 <section class="band about" id="about">
  <div class="wrap ab">
   <div class="collage">
-   <img src="photos/jetty-m.jpg" alt="Wooden jetty leading to a small boat on the lake" loading="lazy" width="600" height="900">
+   <img src="jetty-m.jpg" alt="Wooden jetty leading to a small boat on the lake" loading="lazy" width="600" height="900">
    <span class="hand">Silkeborg, 2026</span>
    <div class="tag"><b>Self-taught</b><small>since 2026</small></div>
   </div>
@@ -257,7 +257,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
  <div class="wrap">
   <div class="stage">
    <h2 class="big word fill">Hello</h2>
-   <figure class="hp"><img src="photos/bench-m.jpg" alt="Weathered wooden bench on sand under a blue sky" loading="lazy" width="900" height="600"></figure>
+   <figure class="hp"><img src="bench-m.jpg" alt="Weathered wooden bench on sand under a blue sky" loading="lazy" width="900" height="600"></figure>
    <div class="big word stroke" aria-hidden="true">Hello</div>
   </div>
   <p class="lead">Want to book a shoot? Send me an email and I'll get back to you.</p>
@@ -321,14 +321,14 @@ const arrow='<svg aria-hidden="true" viewBox="0 0 44 30" fill="none" stroke="cur
 grid.innerHTML=P.map(p=>{
  if(p.side)return `<div class="side"><div>${arrow}<p class="hand">my favourites so far</p></div><p>Town streets, lakes, heath and the odd classic car. Everything here was shot and edited by me.</p></div>`;
  const i=G.indexOf(p),land=!p.c.startsWith("w4");
- return `<button type="button" class="ph ${p.c}" data-i="${i}" aria-label="Open photo: ${p.t}"><figure><img src="photos/${p.f}-m.jpg" srcset="photos/${p.f}-m.jpg 900w, photos/${p.f}.jpg 1600w" sizes="${land?"(max-width:860px) 92vw, 66vw":"(max-width:520px) 92vw, (max-width:860px) 46vw, 33vw"}" alt="${p.a}" loading="lazy" width="${land?900:600}" height="${land?600:900}"><figcaption>${p.t}<span>2026</span></figcaption></figure></button>`;
+ return `<button type="button" class="ph ${p.c}" data-i="${i}" aria-label="Open photo: ${p.t}"><figure><img src="${p.f}-m.jpg" srcset="${p.f}-m.jpg 900w, ${p.f}.jpg 1600w" sizes="${land?"(max-width:860px) 92vw, 66vw":"(max-width:520px) 92vw, (max-width:860px) 46vw, 33vw"}" alt="${p.a}" loading="lazy" width="${land?900:600}" height="${land?600:900}"><figcaption>${p.t}<span>2026</span></figcaption></figure></button>`;
 }).join("");
 document.getElementById("svc").innerHTML=S.map(s=>`<article><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${s.i}</svg><h3>${s.n}</h3><p>${s.d}</p><div class="amt"><strong>${s.p} kr.<small>${s.u}</small></strong><ul>${s.l.map(x=>`<li>${x}</li>`).join("")}</ul></div></article>`).join("");
 document.getElementById("steps").innerHTML=H.map(h=>`<li><h3>${h[0]}</h3><p>${h[1]}</p></li>`).join("");
 
 const dlg=document.getElementById("dlg"),vi=document.getElementById("vi"),vc=document.getElementById("vc"),vn=document.getElementById("vn");
 let cur=0;
-function show(i){cur=(i+G.length)%G.length;const p=G[cur];vi.src=`photos/${p.f}.jpg`;vi.alt=p.a;vc.textContent=p.t;vn.textContent=`${cur+1} of ${G.length}`}
+function show(i){cur=(i+G.length)%G.length;const p=G[cur];vi.src=`${p.f}.jpg`;vi.alt=p.a;vc.textContent=p.t;vn.textContent=`${cur+1} of ${G.length}`}
 function open(i){show(i);if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","")}
 function close(){if(dlg.close)dlg.close();else dlg.removeAttribute("open")}
 grid.addEventListener("click",e=>{const b=e.target.closest(".ph");if(b)open(+b.dataset.i)});
